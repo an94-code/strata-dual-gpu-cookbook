@@ -168,4 +168,8 @@ strata generate: KV streaming: … the K/V in <x> GiB of pinned RAM
 
 *Built and measured on one machine (see hardware table). Configs and logs are published so the numbers can be re-run, not copied.*
 
+## License — what covers what
 
+- **Data and documentation** — `data/` (bench.csv, engines.md, machine.json), `configs/`, `logs/`, and every `*.md` in this repo — are licensed **CC BY 4.0** (`LICENSE`). You may reuse and redistribute them, including commercially, **as long as you credit this repository and the engine authors it builds on** (see "Upstream" above), and indicate if changes were made.
+- **Code** — any script or program in this repository is licensed **MIT** (`LICENSE-MIT`). At the time of writing the repository contains **no code**: `configs/` are JSON engine configs and `logs/` are engine output, both covered by CC BY 4.0. If scripts are added later they go under MIT.
+- Neither licence grants rights to the **engine binaries**, which are not redistributed here; see "Upstream".
