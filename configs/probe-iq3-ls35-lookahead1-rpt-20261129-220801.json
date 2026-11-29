@@ -1,0 +1,58 @@
+{
+  "exe": "D:\\hotrod\\engine\\strata.exe",
+  "args": [
+    "--pack",
+    "C:\\models\\_strata\\packs\\iq3_s",
+    "--native",
+    "D:\\models\\flashnext-sc117-iq3s\\Qwen3.8-Flash-Next-GSQ-RCO-abliterated-IQ3_S-00001-of-00002.gguf",
+    "--ple-gguf",
+    "D:\\models\\flashnext-sc117-iq3s\\Qwen3.8-Flash-Next-GSQ-RCO-abliterated-IQ3_S-00002-of-00002.gguf",
+    "--expert-profile",
+    "D:\\hotrod\\data\\expert-profile.bin",
+    "--expert-cache",
+    "auto",
+    "--prefill",
+    "auto:16384",
+    "--spec",
+    "4",
+    "--spec-min-p",
+    "0.5",
+    "--mtp",
+    "C:\\models\\_strata\\mtp\\rt",
+    "--max-context",
+    "229376",
+    "--kv",
+    "int8",
+    "--mmap-experts",
+    "--pool-workers",
+    "15",
+    "--vram-reserve-mib",
+    "2048"
+  ],
+  "cwd": "D:\\hotrod",
+  "tokenizer": "C:\\models\\_strata\\packs\\iq3_s\\tokenizer",
+  "model_name": "qwen3.8-flash-next-iq3_s-hotrod-ls36",
+  "log": "D:\\DSH_Workspace\\_audit\\probe-iq3-ls35-lookahead1-rpt-20261129-220801\\engine.log",
+  "lib_dirs": [
+    "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\bin",
+    "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\bin\\x64"
+  ],
+  "port": 8080,
+  "env": {
+    "STRATA_LA_LEARN": "1",
+    "STRATA_ROUTE_RESIDENT_RANKS": "3-9",
+    "STRATA_ROUTE_RESIDENT": "1e30",
+    "STRATA_KV_GROW_INIT": "4096",
+    "STRATA_ROUTE_RESIDENT_EDGE": "1",
+    "STRATA_LOOKAHEAD_GPU": "0",
+    "STRATA_SWAP2_GAP": "1",
+    "STRATA_SWAP2_MAX": "2",
+    "STRATA_LOOKAHEAD": "1"
+  },
+  "gpu": [
+    0,
+    1
+  ],
+  "gpus_asked": true,
+  "layer_split": 35
+}

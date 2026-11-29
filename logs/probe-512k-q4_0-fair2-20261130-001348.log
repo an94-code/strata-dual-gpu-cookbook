@@ -1,0 +1,198 @@
+[strata] 2026-11-30 00:13:56 engine started: <ENGINE_DIR>\engine\strata.exe --serve --pack <MODELS>/_strata\packs\q2_0 --native <MODELS>\flashnext-sc117-q2_0\Qwen3.8-Flash-Next-GSQ-RCO-abliterated-Q2_0-00001-of-00002.gguf --ple-gguf <MODELS>\flashnext-sc117-q2_0\Qwen3.8-Flash-Next-GSQ-RCO-abliterated-Q2_0-00002-of-00002.gguf --expert-profile <ENGINE_DIR>\data\expert-profile.bin --expert-cache auto --prefill auto:16384 --spec 4 --spec-min-p 0.5 --mtp <MODELS>/_strata\mtp\rt --max-context 524288 --kv q4_0 --mmap-experts --pool-workers 15 --vram-reserve-mib 2048 --layer-split 36
+strata generate: RAM floor auto: 2560 MiB (MemTotal cannot be read; --conversation-cache-min-free-mib sets it)
+strata generate: memory guard: limit 31.7 GiB (source: meminfo), current 5.3 GiB, reclaimable cache credited 0.0 GiB; available 26.4 GiB (MemAvailable 26.4 GiB), floor 2560 MiB
+strata generate: the residency profile will be learned and saved to <ENGINE_DIR>\data\profile-learned.bin (STRATA_LEARN_PROFILE=0 turns it off)
+strata generate: layer split across 2 GPUs: CUDA0, then CUDA1 (split 36)
+strata generate: PCIe probe: 24.0 GB/s host->device (best of 24.0 24.0 24.0 24.0) -> pcie_frac 0.55 (default 0.55)
+strata generate: this CPU has no AVX-512: the expert kernels run on AVX-2 (multi-token for the i-quant gate/up rows)
+strata generate: K/V streaming auto: on - 32768 resident cells per attention layer in VRAM (scaled from 32768 at 12 GiB by this card's 12.0 GiB), the K/V's 3.38 GiB host copy in RAM (--kv-resident 0 keeps it all in VRAM)
+strata generate: native pack: <MODELS>/_strata\packs\q2_0 experts (largest blob 1.38 MB), token embedding Q3_K in mapped host memory (260 MiB, 0.3 s)
+strata generate: 1416 MiB of weights loaded from <MODELS>/_strata\packs\q2_0 in 0.5 s (303 canonical tensors skipped: served natively)
+strata generate: 301 native projection matrices, 1755.42 MiB of weights, in 1.5 s
+strata generate: PLE direct read probe: 110365 rows/s (fine)
+strata generate: the SSD is kept awake while rows are read: one page of the table after 100 ms without a read, until 60 s after the last request (STRATA_SSD_KEEPALIVE=0 turns it off)
+strata generate: layer split: CUDA1 PCIe probe 2.3 GB/s (best of 2.3 2.3 2.2 2.2) -> pcie_frac 0.06
+strata generate: layer split: CUDA1 holds its weights; 17.54 GiB free (its session follows the split search)
+strata: STRATA_MASK=0.05: 25 of 512 experts per layer masked (mask floor: the stand-ins' (ranks below 2 exact), edge 1; profile <ENGINE_DIR>\data\expert-profile.bin)
+strata generate: profile <ENGINE_DIR>\data\expert-profile.bin: 24576 ranked pairs, built for 24576 slots
+strata generate: KV streaming: 32768 of 524288 cells per QSA layer in VRAM, the K/V in 2.53 GiB of pinned RAM
+strata generate: PLE on, table 320001536 rows of <MODELS>\flashnext-sc117-q2_0\Qwen3.8-Flash-Next-GSQ-RCO-abliterated-Q2_0-00002-of-00002.gguf
+strata generate: layer split: CUDA1 holds its weights, session [36, 48) and the head; 16.72 GiB free
+strata mtp: draft layer loaded, 821 MiB of VRAM (experts 675, dense 111), files read in 0.83 s (948 MiB/s)
+strata generate: GPU 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9
+strata generate: RAM tier (--resident-budget-gib auto): 19.15 GiB (21.65 GiB of 21.65 GiB available (meminfo), 0.00 GiB kept free), 2.50 GiB kept free for the engine's memory floor
+strata generate: experts via mmap (--mmap-experts; the A/B arm of R2.1)
+strata generate: the file tier reads unbuffered (21.6 GiB available, 19.1 GiB of it still to be taken by the RAM copy, 12.5 GiB of experts read from the files: the file cache cannot keep them)
+strata generate: CPU pool tasks/phase: 48 (automatic), participating threads: 16
+strata generate: 15 pool workers on logical processors 2,4,6,8,10,12,14,16,17,18,19,20,21,22,23, the host thread on 0 (draining too) (--host-core first)
+strata aux cpus: not available on this system
+prompt copy threads: CPUs none
+strata generate: expert cache auto: 6.57 GiB free, 2048 MiB reserved (+0 MiB for the draft head) -> 3546 slots
+strata generate: expert cache 3546 slots, 4.57 GiB of VRAM; policy is
+strata generate: the GPU computes the experts in the cache; it rounds differently from the CPU,
+                 so a reply can differ slightly from a run without the cache (same quality:
+                 bench/results/2026-09-27-cache-parity).
+                 PROFILE, ranked by routing frequency, no eviction.
+strata generate: pre-filled 3546 of 3546 slots from the profile in 2.1 s (2284 MB/s); slot 0 verified
+strata generate: layer split, CUDA1: 15.92 GiB free of 22.00, room for experts 13.82 GiB
+strata generate: layer split: CUDA1 runs layers 36-47, expert cache 6144 slots (7.91 GiB), 6144 of its 6144 profiled pairs; slot 0 verified
+strata generate: layer split: CUDA0 runs layers 0-35
+strata generate: R4 hit path ON - resident experts are computed on the GPU
+strata generate: 15 expert-pool workers + the host thread
+strata generate: session is up (engine 0.1.45)
+strata generate: token graph hit path: 9690 resident experts, decided on the device
+FileExpertSource: available RAM 21.22 GiB, 21.50 GiB after the mapped experts left the process working set (#467)
+FileExpertSource: RAM budget 19.15 GiB: 14871 of the 19.17 GiB of experts the GPU cache does not hold, by profile rank; the rest are read from the files
+FileExpertSource: storage: 9690 experts in the GPU cache, 14871 in RAM, 15 only in the files
+FileExpertSource: allocating 19.15 GiB pageable resident cache complement
+FileExpertSource: before complement allocation: requested 19.15 GiB, available RAM 21.50 GiB, available commit 45.74 GiB (limit 83.74 GiB), available virtual address space 130936.21 GiB
+FileExpertSource: copied cache complement through layer 8/48 (6.25 GiB, 2 s)
+FileExpertSource: copied cache complement through layer 16/48 (9.69 GiB, 2 s)
+FileExpertSource: copied cache complement through layer 24/48 (13.08 GiB, 3 s)
+FileExpertSource: copied cache complement through layer 32/48 (18.66 GiB, 5 s)
+FileExpertSource: copied cache complement through layer 40/48 (18.66 GiB, 5 s)
+FileExpertSource: copied cache complement through layer 48/48 (19.15 GiB, 6 s)
+FileExpertSource: STRATA_PIN_RESERVE_AUTO: the pin's reserve is one segment (1 GiB) plus the kernel's min_free (0.00 GiB) = 1.00 GiB, not the headroom rule's 2.00 GiB
+FileExpertSource: STRATA_PIN_SEGS: off (the arena is not page-aligned)
+FileExpertSource: pageable resident cache complement ready: resident 19.15 GiB, pinned 0.00 GiB in 6 s
+FileExpertSource: the split stages lend 8236 slots to the prompt path: 0 keep their experts in RAM too (0.00 GiB) (the rest are read from the file when lent: not enough RAM for them)
+FileExpertSource: 6144 verified additional-GPU experts remain on the mmap fallback
+FileExpertSource: page-cache warm starts, up to 2.59 GiB (auto: 2.59 GiB of 2.59 GiB available (meminfo), 0.00 GiB kept free (the kernel's reclaim watermarks))
+strata generate: RAM overlay: file tier io prefetch off (experts outside the RAM copy: O_DIRECT)
+strata generate: WARNING: a prompt chunk of 16384 tokens lends 2935 cache slots to the prompt path, but only 0 of their experts fit in RAM: the others are read from the SSD on every chunk, and prompts can read ~3x slower than with --prefill auto (#669). A larger --resident-budget-gib (the lend region comes after the ranked experts), or a smaller --prefill, keeps them all in RAM
+strata generate: resident RAM mode: 19.15 GiB of experts in RAM (pageable), 3546 in the GPU cache; adaptive swaps exchange them with the GPU cache (no file reads)
+strata generate: the file tier reads unbuffered (RAM tier overlay: the experts outside the RAM copy are read O_DIRECT (no page-cache copy))
+strata generate: the mapped view of the experts is closed (every expert outside RAM and VRAM is read unbuffered)
+strata serve: Windows commit: 26.6 GiB left of a 83.7 GiB limit (RAM + page file)
+strata serve: prompt chunk auto: 7168 tokens, a 8-slot ring
+strata serve:   CUDA1 keeps its own prompt buffers (3.78 GiB of 8.01 GiB free): no loan
+strata serve: the prompt path borrows 2935 CUDA0 cache slots (3.78 GiB)
+strata serve: lend sizing: the prompt path borrows 2935 slots (ring 8 slots at chunk 7168), 0 of them keep their experts in RAM too
+strata serve: WARNING: 2935 of the 2935 borrowed slots have no RAM copy: their experts are streamed from the model file during every chunk
+strata verify: residency-biased routing ON (margin 1e+30, ranks 3-9, edge 1, router bias ln(1+beta) 0, stand-in within the router's first 0 places, decode windows counted as routed)
+strata hc: CUDA1: the hyper-connection read runs as staged (the norm per token and stream, the down projection's activations staged ahead by cp.async); checked bit for bit against the plain read on this card (STRATA_HC_SPLIT=1 or 0 for the earlier ones)
+strata verify: STRATA_PCIE_EARLY: the PCIe share's fetch overlaps the VRAM experts (own stream, pcie mode 2; STRATA_PCIE_EARLY=0 turns it off)
+strata verify: window up to 6 tokens, 57.8 MiB of device buffers (100% VRAM resident: zero-doorbell graph)
+strata serve: layer split: layers 0-35 (CUDA0), 36-47 (CUDA1), one hand-off per window
+strata verify: residency-biased routing ON (margin 1e+30, ranks 3-9, edge 1, router bias ln(1+beta) 0, stand-in within the router's first 0 places, decode windows counted as routed)
+strata hc: CUDA0: the hyper-connection read runs as staged (the norm per token and stream, the down projection's activations staged ahead by cp.async); checked bit for bit against the plain read on this card (STRATA_HC_SPLIT=1 or 0 for the earlier ones)
+strata verify: STRATA_PCIE_EARLY: the PCIe share's fetch overlaps the VRAM experts (own stream, pcie mode 2; STRATA_PCIE_EARLY=0 turns it off)
+strata verify: window up to 6 tokens, 57.8 MiB of device buffers
+strata mtp: draft head over 106299 tokens (178.4 MiB)
+strata mtp: probabilistic draft acceptance on (STRATA_SPEC_PROB): sampled requests draft by sampling the draft head's distribution over 106299 tokens; the verifier accepts with min(1, p/q) and resamples the residual
+strata serve: layer live (system-driven, the default): the engine skips the 50% lowest-weight missed tail picks, spread over the layers by the router's own weights (STRATA_LAYER_SHARE=<0..1> changes the share; STRATA_LAYER_LIVE=0 gives the flat STRATA_TAIL_WEIGHT=0.020 instead); kept across restarts in layer-live.bin
+strata serve: STRATA_TAIL_WEIGHT=0.020 replaces the rank rule: a missed expert that no stand-in took is skipped only when every token of a window routes it at rank 3 or lower (the stand-ins' floor) with a router weight below 0.020 (its weight dropped, answers differ slightly); STRATA_TAIL_CPU=0 uses the rank rule (ranks 3-9) instead, STRATA_TAIL_CPU=1 neither
+strata serve: adaptive overlap: off: not on a layer split
+strata serve: 1805 MiB of VRAM free with everything loaded
+strata serve: CUDA1: 4678 MiB of VRAM free with everything loaded
+strata serve: stand-in budget 0.100 (re-check off: the start value, not tuned; no learned one in <ENGINE_DIR>\data\standin-tune-a00328bcc4c1ae42.txt)
+strata serve: look-ahead learner: starts from the plain router (not on)
+strata serve: mask learn: off (needs the flip re-check: STRATA_FRAGILE_RECHECK and route-resident)
+strata serve: RAM sizing gap 1012 MiB learned for the next start (first request: 1.51 GiB available against a floor of 2.50 GiB plus a margin of 0.00 GiB)
+strata serve: RAM below the floor plus margin (1.51 GiB available, floor 2.50 + margin 0.00): the RAM tier gave back 0.00 GiB (0.00 GiB in whole huge pages, 1.51 GiB available now, meminfo)
+strata prefill: the prompt's 500787 tokens read experts unbuffered (O_DIRECT): a prompt of at least STRATA_PROMPT_DIRECT_MIN_TOKENS (page cache left to decode for shorter ones)
+strata prefill: layer-major not taken for this prompt (500780 tokens, chunk 7168): a layer split
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 344732 picks replaced, 35493 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata prefill: stand-ins: 0 picks replaced, 0 expert reads saved (STRATA_PREFILL_STANDIN, agree)
+strata verify: capturing the 6-token window (1765 MiB of VRAM free)
+strata verify: captured the 6-token window (upload no error, sync no error)
+strata serve: layer live: collecting (window 0, 0 missed-expert weights seen, 0 below 0.0200, 48 layers)
+strata verify: capturing the 6-token window (4664 MiB of VRAM free)
+strata verify: captured the 6-token window (upload no error, sync no error)
+strata serve: after the read: 47 non-resident experts have usage >= 2 (the swap's candidates, 148 picks), 8548 resident experts have usage < 1 (its victims)
+strata serve: prompt tail: 6188 tokens, 17778 experts not in VRAM among its hottest; the refill took 3418 of them (the rest of the loan back as before), usage seeded
+strata verify: capturing the 1-token window (1753 MiB of VRAM free)
+strata verify: captured the 1-token window (upload no error, sync no error)
+strata verify: capturing the 1-token window (4660 MiB of VRAM free)
+strata verify: captured the 1-token window (upload no error, sync no error)
+strata serve: cross-layer swaps wait: overlap 0, multi-GPU 1, peer 0, remote 0, fence 0, layer limit -1, loan 0 (the rounds without these do them)
+strata verify: capturing the 2-token window (1741 MiB of VRAM free)
+strata verify: captured the 2-token window (upload no error, sync no error)
+strata verify: capturing the 2-token window (4654 MiB of VRAM free)
+strata verify: captured the 2-token window (upload no error, sync no error)
+strata verify: capturing the 4-token window (1729 MiB of VRAM free)
+strata verify: captured the 4-token window (upload no error, sync no error)
+strata verify: capturing the 4-token window (4648 MiB of VRAM free)
+strata verify: captured the 4-token window (upload no error, sync no error)
+strata verify: capturing the 3-token window (1717 MiB of VRAM free)
+strata verify: captured the 3-token window (upload no error, sync no error)
+strata verify: capturing the 3-token window (4644 MiB of VRAM free)
+strata verify: captured the 3-token window (upload no error, sync no error)
+strata serve: prompt 500787 tokens = 0 reused + 500787 read in 320934 ms (1560.4 tok/s), 63 generated in 2188 ms (28.8 tok/s), drafts accepted 21 of 47, 6 checkpoints
+strata serve: work done: swap rounds 42 (499 swaps, 0 quality), ram evictions 5, look-ahead 0 predicted experts (0 layers skipped), promoted 0, promotion hits 0, promotion skips (no place) 0 [look-ahead off]
+strata serve: decode expert cache hit rate: 86.5% (27717 hits / 32040 lookups)
+strata serve: mask (STRATA_MASK): 1093 masked picks seen, 825 moved to the next unmasked expert
+strata serve: resident RAM: 19.15 GiB of experts in RAM, 494 exchanged with the VRAM tier, 3356 blob reads from the file
+strata serve: expert tiers: GPU 27717 hits this request; since the start RAM 975565 blobs, files 3356 blobs 334594.7 MB read
+strata serve: look-ahead tail read: 0 rank>=lo guesses queued, 0 skipped (a stand-in will serve them), 0 held back (drive busy)
+strata serve: KV streaming: 82.17% of 439074 block reads hit VRAM, 315.3 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 1 of 2 drafts accepted

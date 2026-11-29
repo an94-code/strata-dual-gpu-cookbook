@@ -1,0 +1,12 @@
+{
+  "laptop": "MECHREVO yaoshi16 Super (GM6IX8B)",
+  "cpu": "Intel Core i9-14900HX",
+  "gpu_a": "NVIDIA GeForce RTX 4080 Laptop GPU, 12282 MiB (CUDA0)",
+  "gpu_b": "NVIDIA GeForce RTX 2080Ti, 22528 MiB (CUDA1, external, no P2P)",
+  "link": "PCIe 3.0 x4, measured 2.4 GB/s",
+  "ram": "2 x 16 GB DDR5-5600 (31.7 GiB usable)",
+  "os": "Windows 11 Pro 10.0.22621 (22H2)",
+  "driver": "610.88",
+  "cuda_toolkit": "13.0",
+  "verified_at": "2026-11-29"
+}

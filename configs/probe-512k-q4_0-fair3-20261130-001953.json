@@ -1,0 +1,59 @@
+{
+  "exe": "D:\\hotrod\\engine\\strata.exe",
+  "args": [
+    "--pack",
+    "C:\\models\\_strata\\packs\\q2_0",
+    "--native",
+    "C:\\models\\flashnext-sc117-q2_0\\Qwen3.8-Flash-Next-GSQ-RCO-abliterated-Q2_0-00001-of-00002.gguf",
+    "--ple-gguf",
+    "C:\\models\\flashnext-sc117-q2_0\\Qwen3.8-Flash-Next-GSQ-RCO-abliterated-Q2_0-00002-of-00002.gguf",
+    "--expert-profile",
+    "D:\\hotrod\\data\\expert-profile.bin",
+    "--expert-cache",
+    "auto",
+    "--prefill",
+    "auto:16384",
+    "--spec",
+    "4",
+    "--spec-min-p",
+    "0.5",
+    "--mtp",
+    "C:\\models\\_strata\\mtp\\rt",
+    "--max-context",
+    "524288",
+    "--kv",
+    "q4_0",
+    "--mmap-experts",
+    "--pool-workers",
+    "15",
+    "--vram-reserve-mib",
+    "2048"
+  ],
+  "cwd": "D:\\hotrod",
+  "tokenizer": "C:\\models\\_strata\\packs\\q2_0\\tokenizer",
+  "model_name": "qwen3.8-flash-next-q2_0-hotrod-ls36-448k",
+  "log": "D:\\DSH_Workspace\\_audit\\probe-512k-q4_0-fair3-20261130-001953\\engine.log",
+  "lib_dirs": [
+    "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\bin",
+    "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\bin\\x64"
+  ],
+  "port": 8080,
+  "env": {
+    "STRATA_SWAP2_MAX": "2",
+    "STRATA_LOOKAHEAD_GPU": "0",
+    "STRATA_KV_GROW_INIT": "4096",
+    "STRATA_LA_LEARN": "1",
+    "STRATA_ROUTE_RESIDENT": "1e30",
+    "STRATA_SWAP2_GAP": "1",
+    "STRATA_ROUTE_RESIDENT_RANKS": "3-9",
+    "STRATA_ROUTE_RESIDENT_EDGE": "1"
+  },
+  "gpu": [
+    0,
+    1
+  ],
+  "gpus_asked": true,
+  "mtp": true,
+  "layer_split": 36,
+  "note": "2026-11-29 生产切 HotRod 0.1.45 + Q2_0 + ls36 + 448K + MTP。回退：strata-q2_0.json.bak-20261129-0350-prev065"
+}
