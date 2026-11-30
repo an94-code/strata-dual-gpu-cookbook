@@ -100,7 +100,7 @@ Making V quantised (kv `k8v4` → `q4_0`) frees ~0.9 GiB, and the engine then si
 
 ## Measured results (all rows in `data/bench.csv`)
 
-Qwen3.8-Flash-Next SC117 **Q2_0** (37 GiB), `ratrod.v1.3`, layer split 36, MTP head 836 MiB, `--prefill auto:16384`, greedy, `temperature 0`, thinking off, one fresh engine boot per row, voice apps stopped before boot:
+Qwen3.8-Flash-Next SC117 **Q2_0** (62 GB, two shards), `ratrod.v1.3`, layer split 36, MTP head 836 MiB, `--prefill auto:16384`, greedy, `temperature 0`, thinking off, one fresh engine boot per row, voice apps stopped before boot:
 
 | ctx | kv | prompt tok | RAM tier | chunk | prefill | prefill t/s | TTFT | disk read |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
