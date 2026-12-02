@@ -43,11 +43,48 @@ Measured at start-up with `--resident-experts` (the mode that prints it): **C=69
 | + `--mtp rt --spec-min-p 0.5` (q4_0 KV, ctx 458752) | 35.6 s | 237.1 s | 249 GB | 87.2% | 2449 / 1730 / 6912 | 31/57 |
 | production shape (k8v4 KV, ctx 524288) | 35.5 s | 327.8 s | 448 GB | 84.3% | **1317 / 1017 / 3456** | 38/71 |
 | same, repeated (no parameter changed) | 35.6 s | **327.9 s** | 423 GB | 84.3% | 1317 / 1017 / 3456 | 38/71 |
-| *reference*: `0.1.45`, launcher defaults | 32.3 s | 343.6 s | 649 GB | 86.6% | 3494 / — / 6656 | 32/51 |
+| *reference*: `0.1.45`, launcher defaults | — | 343.6 s | 649 GB | 86.6% | 3494 / — / 6656 | 32/51 |
 
 **Read −31% against the 0.1.45 reference; wall time +4.6%, which is inside this machine's ±3–5% run-to-run band — so it is not a speed claim.**
 
 > Provenance note for two rows: the `327.8 s` run's engine log was overwritten by its own repeat (which kept `327.9 s`), and the `343.6 s` reference log was later overwritten by a gap-cleared re-run of the same profile (`331.7 s`). Both values come from the per-run summary written next to the log, and every other number above appears verbatim in a `logs/` file.
+
+## Context ladder (one process, ascending, fresh prompt per tier)
+
+Production shape above, with `--prompt-cache 0 --conversation-cache-mib 0`, decode capped at 256 tokens, temperature 0, **ctx = 524288 for every tier**. Reads are taken as **per-tier deltas** in one process — see the condition note below before quoting.
+
+| prompt | prefill (s / tok·s⁻¹) | decode tok/s | reads (GB, Δ) | expert hit | slots / borrow / chunk | VRAM 4080 | VRAM 2080Ti | working set / free RAM |
+|---:|---|---:|---:|---|---|---|---|---|
+| 2K | 8.9 / 259.5 | 37.2 | 15.5 | 79.0% | 1317 / 1017 / 3456 | 9,349 MiB | 14,332 MiB | 24.5 GiB / 0.73 GiB |
+| 8K | 9.8 / 943.6 | **80.0 (peak)** | 13.5 | 85.2% | 1317 / 1017 / 3456 | 9,349 MiB | 14,332 MiB | 24.4 GiB / 0.71 GiB |
+| 32K | 27.0 / 1320.8 | 50.2 ⚠️ | 44.8 | 87.8% | 1317 / 1017 / 3456 | 9,349 MiB | 14,332 MiB | 24.6 GiB / 0.51 GiB |
+| 128K | 102.2 / **1430.6 (peak)** | 63.4 | 170.3 | 86.9% | 1317 / 1017 / 3456 | 9,349 MiB | 14,332 MiB | 24.7 GiB / 0.40 GiB |
+| 256K | 205.5 / 1384.1 | 60.5 | 327.2 | 87.5% | 1317 / 1017 / 3456 | 9,349 MiB | 14,332 MiB | 24.7 GiB / 0.34 GiB |
+| 448K | 367.0 / 1317.3 | 48.7 | 550.4 | 88.5% | 1317 / 1017 / 3456 | 9,349 MiB | 14,332 MiB | 24.5 GiB / 0.59 GiB |
+
+**Shape of the two curves** (normal, not noise):
+- **decode**: 2K is too short for the fixed cost to amortise → peak at **8K (80.0)** → slow decline with length.
+- **prefill tok/s**: 259.5 (2K) → 943.6 → 1320.8 → **peak 1430.6 (128K)** → 1384.1 → 1317.3 — climbs, then flattens.
+- ⚠️ the 32K decode sample (50.2) sits below both neighbours — recorded as *suspect cache/hit state*, excluded from the curve statement.
+
+Three findings worth keeping:
+
+1. **The ladder is consistent with the single run**: 1317.3 tok/s at the 483,385-token tier scales to **333.0 s** at 438,649 tokens — 1.6% off the single-shot 327.8 s.
+2. 🔴 **Reads must be quoted with its condition.** In this one-process ladder the RAM is filled by earlier tiers (working set 24.4–24.7 GiB, free RAM 0.34–0.73 GiB): the 448K tier reads **550 GB** and the whole ladder **1,122 GB cumulative**, while a **single** 448K run reads **448 GB**. "Single-shot steady state" and "back-to-back ladder" are two different conditions; mixing them misreports the effect.
+3. **VRAM is a flat line across all six tiers** — 4080 peaks at 9,349 MiB (**76%**, ~2.9 GiB still free), 2080Ti at 14,332 MiB (64%). VRAM does not grow with context here (streaming KV, fixed expert slots); only RAM and reads grow. The open question is therefore *"why is that 2.9 GiB not used"*, not *"VRAM is short"*.
+
+## Going above 448K: 512K does not finish on this box
+
+To hold a 512K prompt the context had to be raised to **ctx = 655360** (experimental profile; production untouched), and that alone collapsed CUDA0's expert cache **1317 → 486 slots (37%)** — the larger KV stream takes the VRAM.
+
+| item | result |
+|---|---|
+| ctx | **655360** |
+| slots | **486** (was 1317) |
+| 512K tier | request sent 19:18, log still at `QSA layers` at 19:29 → **TTFT > 11 min**, past the 9-min stop line → **stopped on purpose** |
+| 576K / 640K | not run (stop line reached) |
+
+> Under `ctx = 655360`, the 512K tier's cost is that **it does not finish** (TTFT > 11 min, slots down to 37%). On this machine **448K is the practical ceiling** in the current shape. Getting to 512K is not "a bit slower" — it first needs the KV-from-VRAM problem solved (upstream #6770, KV on CUDA virtual memory, is aimed exactly at this).
 
 ## Two things worth copying
 
@@ -58,7 +95,9 @@ Measured at start-up with `--resident-experts` (the mode that prints it): **C=69
 
 - The q4_0 / 458,752 arm is **not comparable** to the k8v4 / 524,288 reference (two shape variables differ).
 - The 0.1.45 reference is a **single run** — no paired repeat yet.
+- The context ladder is **one process, back-to-back**; its per-tier reads are deltas under a RAM-full condition, not single-shot numbers.
 - 0.1.62's own history: one report (#6478) had it at 70.2% expert hit against 0.1.52's 96.8%; this box measures 84.3%; `STRATA_SM75_PERF=1` measured **−1.5%** on 0.1.62 here (against +1.8% on 0.1.45).
+- **Not measured**: a per-tier minimal-ctx run (512K at 524288, 576K at 589824, 640K at 655360, one restart per tier) that would separate *length* from *ctx setting*; decode curves at 1,500-token scale; a controlled single-shot vs ladder read experiment.
 
 ## Sources
 
