@@ -47,6 +47,8 @@ Measured at start-up with `--resident-experts` (the mode that prints it): **C=69
 
 **Read −31% against the 0.1.45 reference; wall time +4.6%, which is inside this machine's ±3–5% run-to-run band — so it is not a speed claim.**
 
+> **Read noise band: ±8.5%.** Two runs of the same shape with an *identical* decode (gen 62, 25,920 lookups, 81.8%) read 411 GB vs 376 GB. Read deltas below ~10% are therefore not a result; the −77% (1,553 → 355 GB) and −31% (448 vs 649 GB) above are well outside that band.
+
 > Provenance note for two rows: the `327.8 s` run's engine log was overwritten by its own repeat (which kept `327.9 s`), and the `343.6 s` reference log was later overwritten by a gap-cleared re-run of the same profile (`331.7 s`). Both values come from the per-run summary written next to the log, and every other number above appears verbatim in a `logs/` file.
 
 ## Context ladder (one process, ascending, fresh prompt per tier)
