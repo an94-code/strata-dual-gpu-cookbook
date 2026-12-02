@@ -98,6 +98,15 @@ Making V quantised (kv `k8v4` → `q4_0`) frees ~0.9 GiB, and the engine then si
 
 ---
 
+## Cases
+
+Mechanism write-ups (one per surprise worth keeping):
+
+| case | engine · shape | one line |
+|---|---|---|
+| [2026-12-02 — why 1,553 GB was read](cases/2026-12-02-lend-slots-and-reads.md) | 0.1.62 · 448K · dual GPU | `--mmap-experts` reads 1,553 GB; `--resident-experts` reads 355 GB; borrowed slots are chunk arithmetic, not a policy cap |
+
+---
 ## Measured results (all rows in `data/bench.csv`)
 
 Qwen3.8-Flash-Next SC117 **Q2_0** (62 GB, two shards), `ratrod.v1.3`, layer split 36, MTP head 836 MiB, `--prefill auto:16384`, greedy, `temperature 0`, thinking off, one fresh engine boot per row, voice apps stopped before boot:
